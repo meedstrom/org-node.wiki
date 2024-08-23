@@ -1,12 +1,81 @@
+Here's a few premade series definitions.
+
+## The default value
+```elisp
+(setq org-node-series-defs
+  (list
+   '("d" :name "Daily-files"
+     :version 2
+     :classifier (lambda (node)
+                   (let ((path (org-node-get-file-path node)))
+                     (when (string-search (org-node--guess-daily-dir) path)
+                       (let ((ymd (org-node-helper/filename->ymd path)))
+                         (when ymd
+                           (cons ymd path))))))
+     :whereami (lambda ()
+                 (org-node-helper/filename->ymd buffer-file-name))
+     :prompter (lambda (key)
+                 (let ((org-node-series-that-marks-calendar key))
+                   (org-read-date)))
+     :try-goto (lambda (item)
+                 (org-node-helper/try-visit-file (cdr item)))
+     :creator (lambda (sortstr key)
+                (let ((org-node-datestamp-format "")
+                      (org-node-ask-directory (org-node--guess-daily-dir)))
+                  (org-node-create sortstr (org-id-new) key))))
+
+   ;; Obviously, this series works best if you have `org-node-put-created' on
+   ;; `org-node-creation-hook'.
+   '("a" :name "All ID-nodes by property :CREATED:"
+     :version 2
+     :capture "n"
+     :classifier (lambda (node)
+                   (let ((time (cdr (assoc "CREATED" (org-node-get-props node)))))
+                     (when (and time (not (string-blank-p time)))
+                       (cons time (org-node-get-id node)))))
+     :whereami (lambda ()
+                 (let ((time (org-entry-get nil "CREATED" t)))
+                   (and time (not (string-blank-p time)) time)))
+     :prompter (lambda (key)
+                 (let ((series (cdr (assoc key org-node--series))))
+                   (completing-read "Go to: " (plist-get series :sorted-items))))
+     :try-goto (lambda (item)
+                 (when (org-node-helper/try-goto-id (cdr item))
+                   t))
+     :creator (lambda (sortstr key)
+                (org-node-create sortstr (org-id-new) key))))
+```
+
+## More
+
+```elisp
+
+'("f" :name "All files by file-name datestamp"
+  :version 2
+  :capture "n"
+  :classifier (lambda (node)
+                (let ((path (org-node-get-file-path node)))
+                  (when (org-node-extract-file-name-datestamp path)
+                    (cons (file-name-nondirectory path) path))))
+  :whereami (lambda ()
+              (when (org-node-extract-file-name-datestamp buffer-file-name)
+                (cons (file-name-nondirectory buffer-file-name)
+                      buffer-file-name)))
+  :prompter (lambda (key)
+              (let ((series (cdr (assoc key org-node--series))))
+                (completing-read "Go to: " (plist-get series :sorted-items))))
+  :try-goto (lambda (item)
+              (org-node-helper/try-goto-id (cdr item)))
+  :creator (lambda (sortstr key)
+             (org-node-create sortstr (org-id-new) key)))
+```
 
 ## Dailies, using Roam internals
-
-
 ### Quick start for simple cases
 
 If you always had just one daily capture template, then this definition should work as a drop-in.
 
-It is not perfect, e.g. the `:capture` key cannot be useful.  But it will use your actual `org-roam-dailies-capture-templates` to create new nodes, giving you time to port your way of doing things.  
+It is not perfect, e.g. the `:capture` key cannot be useful, but it will use your actual `org-roam-dailies-capture-templates` to create new nodes, giving you time to port your way of doing things.
 
 ```elisp
    '("d" :name "Dailies, using Roam internals"
