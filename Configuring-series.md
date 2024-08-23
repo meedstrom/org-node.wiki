@@ -2,6 +2,8 @@ Here's a few premade series definitions.
 
 They are examples only; the idea is that you override them completely, not use `add-to-list` or the like.
 
+After evalling a new definition, remember to type `M-x org-node-reset RET`.
+
 ## The default value
 ```elisp
 (setq org-node-series-defs
