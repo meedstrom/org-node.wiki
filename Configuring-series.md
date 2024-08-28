@@ -149,3 +149,5 @@ Here are some commands that hardcode a specific series keyed on "d".
   (interactive nil org-mode)
   (org-node--series-goto-previous "d"))
 ```
+
+## Custom-formatted date inside file, while keeping filename YYYY-MM-DD
