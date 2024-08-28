@@ -50,6 +50,22 @@ After evalling a new definition, remember to type `M-x org-node-reset RET`.
                 (org-node-create sortstr (org-id-new) key))))
 ```
 
+### Custom-formatted date in the file title, while keeping filename as YYYY-MM-DD
+
+For the "d" series above, change the :creator to:
+
+```elisp
+:creator (lambda (sortstr key)
+           (let ((org-node-datestamp-format "")
+                 (org-node-slug-fn (lambda (&rest _) sortstr))
+                 (org-node-ask-directory (org-node--guess-daily-dir)))
+             (org-node-create (format-time-string
+                               "%Y-%b-%d" ;; your custom format
+                               (org-time-string-to-time sortstr))
+                              (org-id-new)
+                              key)))
+```
+
 ## More
 
 ```elisp
@@ -149,5 +165,3 @@ Here are some commands that hardcode a specific series keyed on "d".
   (interactive nil org-mode)
   (org-node--series-goto-previous "d"))
 ```
-
-## Custom-formatted date inside file, while keeping filename YYYY-MM-DD
