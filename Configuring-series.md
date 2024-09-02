@@ -148,14 +148,7 @@ Here are some commands that hardcode a specific series keyed on "d".
 
 (defun my-goto-today ()
   (interactive)
-  (let* ((series (cdr (assoc "d" org-node--series)))
-         (item (assoc (format-time-string "%F")
-                      (plist-get series :sorted-items))))
-    (when (or (null item)
-              (not (funcall (plist-get series :try-goto) item)))
-      (funcall (plist-get series :creator)
-               (format-time-string "%F")
-               (plist-get series :key)))))
+  (org-node-series-goto "d" (format-time-string "%F")))
 
 (defun my-goto-next-day ()
   (interactive nil org-mode)
