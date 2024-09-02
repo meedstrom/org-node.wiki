@@ -123,7 +123,7 @@ It is not perfect, e.g. the `:capture` key cannot be useful, but it will use you
 
 
 ### Rethinking
-Interfacing with org-roam-dailies is possible, but it's a bit odd to do so and you have to ask why.  Get some idea of what it will bring you.
+Interfacing with org-roam-dailies is possible, but you have to ask why.  Get some idea of what it will bring you.
 
 Let's recap the architecture of org-roam-dailies:
 
