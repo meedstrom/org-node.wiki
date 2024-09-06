@@ -137,9 +137,9 @@ If you like all of that, just stay with org-roam-dailies.  If it's slow, see htt
 
 ## Extra commands
 
-We do not ship built-in commands for the equivalents of "goto today", "goto next" or "goto previous".  The series dispatch is the only command.
+There is no built-in command for the equivalents of "goto today", "goto next" or "goto previous".  The series dispatch is the only command.
 
-Here are some commands that hardcode a specific series keyed on "d".
+Some commands that hardcode a specific series keyed on "d":
 
 ```elisp
 (defun my-goto-date ()
