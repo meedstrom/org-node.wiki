@@ -101,13 +101,14 @@ It is not perfect, e.g. the `:capture` key cannot be useful, but it will use you
    '("d" :name "Dailies, using Roam internals"
      :version 2
      :classifier (lambda (node)
-                   (if (require 'org-roam-dailies nil t)
+                   (if (and (require 'org-roam-dailies nil t)
+                            (require 'org-node-fakeroam nil t))
                        (let ((path (org-node-get-file-path node)))
                          (when (string-search org-node-fakeroam-daily-dir path)
                            (let ((ymd (org-node-helper-filename->ymd path)))
                              (when ymd
                                (cons ymd path)))))
-                     (error "Not installed: org-roam")))
+                     (error "Not installed: org-node-fakeroam")))
      :whereami (lambda ()
                  (org-node-helper-filename->ymd buffer-file-name))
      :prompter (lambda (key)
