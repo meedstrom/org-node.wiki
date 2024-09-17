@@ -1,6 +1,6 @@
 Here's a few premade series definitions.
 
-They are examples only; the idea is that you override them completely, not use `add-to-list` or the like.
+THEY ARE ONLY EXAMPLES.  Override them!
 
 After evalling a new definition, remember to type `M-x org-node-reset RET`.
 
@@ -101,9 +101,9 @@ It is not perfect, e.g. the `:capture` key cannot be useful, but it will use you
    '("d" :name "Dailies, using Roam internals"
      :version 2
      :classifier (lambda (node)
-                   (if (boundp 'org-roam-dailies-directory)
+                   (if (require 'org-roam-dailies nil t)
                        (let ((path (org-node-get-file-path node)))
-                         (when (string-search org-roam-dailies-directory path)
+                         (when (string-search org-node-fakeroam-daily-dir path)
                            (let ((ymd (org-node-helper-filename->ymd path)))
                              (when ymd
                                (cons ymd path)))))
