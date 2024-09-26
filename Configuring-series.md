@@ -1,10 +1,8 @@
 Here's a few premade series definitions.
 
-THEY ARE ONLY EXAMPLES.  Override them!
-
 After evalling a new definition, remember to type `M-x org-node-reset RET`.
 
-## The default value
+## Old default setting
 ```elisp
 (setq org-node-series-defs
   (list
@@ -50,23 +48,7 @@ After evalling a new definition, remember to type `M-x org-node-reset RET`.
                 (org-node-create sortstr (org-id-new) key))))
 ```
 
-### Custom-formatted date in the file title, while keeping filename as YYYY-MM-DD
-
-For the "d" series above, change the :creator to:
-
-```elisp
-:creator (lambda (sortstr key)
-           (let ((org-node-datestamp-format "")
-                 (org-node-slug-fn (lambda (&rest _) sortstr))
-                 (org-node-ask-directory (org-node--guess-daily-dir)))
-             (org-node-create (format-time-string
-                               "%Y-%b-%d" ;; your custom format
-                               (org-time-string-to-time sortstr))
-                              (org-id-new)
-                              key)))
-```
-
-## More
+## All files by file-name datestamp
 
 ```elisp
 
@@ -122,7 +104,6 @@ It is not perfect, e.g. the `:capture` key cannot be useful, but it will use you
                   (error "Not installed: org-node-fakeroam"))))
 ```
 
-
 ### Rethinking
 Interfacing with org-roam-dailies is possible, but you have to ask why.  Get some idea of what it will bring you.
 
@@ -135,27 +116,3 @@ Let's recap the architecture of org-roam-dailies:
 1. How the items are ordered in sequence is a matter of how the filenames sort.  So there is no possibility of nesting them in a datetree file. (correct me on this)
 
 If you like all of that, just stay with org-roam-dailies.  If it's slow, see https://github.com/meedstrom/org-node#tip-on-very-slow-filesystems.
-
-## Extra commands
-
-There is no built-in command for the equivalents of "goto today", "goto next" or "goto previous".  The series dispatch is the only command.
-
-Some commands that hardcode a specific series keyed on "d":
-
-```elisp
-(defun my-goto-date ()
-  (interactive)
-  (org-node--series-jump "d"))
-
-(defun my-goto-today ()
-  (interactive)
-  (org-node-series-goto "d" (format-time-string "%F")))
-
-(defun my-goto-next-day ()
-  (interactive nil org-mode)
-  (org-node--series-goto-next "d"))
-
-(defun my-goto-prev-day ()
-  (interactive nil org-mode)
-  (org-node--series-goto-previous "d"))
-```
