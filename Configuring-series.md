@@ -48,6 +48,24 @@ After evalling a new definition, remember to type `M-x org-node-reset RET`.
                 (org-node-create sortstr (org-id-new) key))))
 ```
 
+### Amendment: custom titles
+
+Even though my dailies are named "2024-09-26.org" I like the `#+title:` to say something custom like "2024-Sep-26".
+
+To do that, amend the "d" series above, and amend the `:creator` lambda into this.
+
+```elisp
+:creator (lambda (sortstr key)
+           (let ((org-node-datestamp-format "")
+                 (org-node-slug-fn (lambda (&rest _) sortstr))
+                 (org-node-ask-directory (org-node--guess-daily-dir)))
+             (org-node-create (format-time-string
+                               "%Y-%b-%d" ;; your custom format
+                               (org-time-string-to-time sortstr))
+                              (org-id-new)
+                              key)))
+```
+
 ## All files by file-name datestamp
 
 ```elisp
