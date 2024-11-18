@@ -13,17 +13,17 @@ Anyway, that may be too long key sequence, so here are some commands that hardco
 ```elisp
 (defun my-goto-date ()
   (interactive)
-  (org-node--series-jump "d"))
+  (org-node-seq--jump "d"))
 
 (defun my-goto-today ()
   (interactive)
-  (org-node-series-goto "d" (format-time-string "%F")))
+  (org-node-seq-goto "d" (format-time-string "%F")))
 
 (defun my-goto-next-day ()
   (interactive nil org-mode)
-  (org-node--series-goto-next "d"))
+  (org-node-seq--goto-next "d"))
 
 (defun my-goto-prev-day ()
   (interactive nil org-mode)
-  (org-node--series-goto-previous "d"))
+  (org-node-seq--goto-previous "d"))
 ```
