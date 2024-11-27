@@ -1,6 +1,6 @@
 Here's a few ways to define a node sequence!
 
-After evalling a new definition, remember to type `M-x org-node-reset RET`.
+Remember to do `M-x org-node-reset after evalling a new definition.
 
 ## Convenience wrappers
 
@@ -17,9 +17,11 @@ Three high-level wrappers are shipped for now, examples follow below.
        ;; datestamp that I've put in their :CREATED: property.
        (org-node-seq-def-on-tags-sort-by-property
         "w" "My public notes (visible on the web)" "pub" "CREATED")
-       ;; All notes in creation order!  Once again via :CREATED: property.
+
+       ;; All notes in creation order.  Once again via :CREATED: property.
        (org-node-seq-def-on-any-sort-by-property
         "a" "All notes by property :CREATED:" "CREATED")
+
        ;; My dailies/journal/diary, what you want to call it.  Currently I
        ;; still have them like org-roam-dailies expects: confined to a
        ;; subdirectory, with filenames such as "2024-11-18.org".
