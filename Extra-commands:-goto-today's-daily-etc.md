@@ -18,7 +18,7 @@ When you're coming from another daily journal system, you might be used to havin
   (org-node-seq--goto-previous "d"))
 ```
 
-Note that you can often use the built-in `org-node-seq-dispatch` to do the same thing.  For the [example sequence from this wiki](https://github.com/meedstrom/org-node/wiki/Configuring-node-sequences) that is keyed on "d", you can often use the dispatch:
+Note that you can often use `org-node-seq-dispatch` to do the same thing.  For the [example sequence from this wiki](https://github.com/meedstrom/org-node/wiki/Configuring-node-sequences) that is keyed on "d":
 
 - goto today by typing `d j RET`
 - goto tomorrow by typing `d j + RET`
