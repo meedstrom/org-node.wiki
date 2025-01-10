@@ -4,7 +4,7 @@ Remember to do `M-x org-node-reset` after evalling a new definition.
 
 ## Convenience wrappers
 
-Three high-level wrappers are shipped for now, examples follow below.
+Three high-level wrappers are shipped for now, examples follow.
 
 1. org-node-seq-def-on-any-sort-by-property
 2. org-node-seq-def-on-tags-sort-by-property
