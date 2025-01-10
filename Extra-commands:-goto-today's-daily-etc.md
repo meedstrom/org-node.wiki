@@ -1,4 +1,4 @@
-When you're coming from another daily journal system, you might be used to having direct commands for "goto today", "goto next" or "goto previous".  Here you go:
+If you are coming from another daily-journal system such as org-roam-dailies, you might be used to having direct commands for "goto today", "goto next" or "goto previous".  Here you go:
 
 ```elisp
 (defun my-goto-date ()
@@ -18,7 +18,9 @@ When you're coming from another daily journal system, you might be used to havin
   (org-node-seq--goto-previous "d"))
 ```
 
-Note that you can often use `org-node-seq-dispatch` to do the same thing.  For the [example sequence from this wiki](https://github.com/meedstrom/org-node/wiki/Configuring-node-sequences) that is keyed on "d":
+Note that these commands hardcode the sequence keyed on "d" -- [example sequence from this wiki](https://github.com/meedstrom/org-node/wiki/Configuring-node-sequences).  If you gave it a different key, edit the above accordingly.
+
+You can ignore all the above and just use `org-node-seq-dispatch` to do the same thing:
 
 - goto today by typing `d j RET`
 - goto tomorrow by typing `d j + RET`
