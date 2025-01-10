@@ -1,6 +1,6 @@
 Here's a few ways to define a node sequence!
 
-Remember to do `M-x org-node-reset after evalling a new definition.
+Remember to do `M-x org-node-reset` after evalling a new definition.
 
 ## Convenience wrappers
 
