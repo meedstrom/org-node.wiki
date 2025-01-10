@@ -1,14 +1,4 @@
-There is no built-in command for the equivalents of "goto today", "goto next" or "goto previous" in some other systems.  The series dispatch is the only command.  
-
-Note that you can often use that dispatch to do the same thing.
-
-E.g. for the default series keyed on "d", which is made to prompt you with `org-read-date`, you just type this in the dispatch.
-
-- goto today by typing "d j RET"
-- goto tomorrow by typing "d j + RET"
-- goto yesterday by typing "d j - RET"
-
-Anyway, that may be too long key sequence, so here are some commands that hardcode a specific series keyed on "d":
+When you're coming from another daily journal system, you might be used to having direct commands for "goto today", "goto next" or "goto previous".  Here you go:
 
 ```elisp
 (defun my-goto-date ()
@@ -27,3 +17,11 @@ Anyway, that may be too long key sequence, so here are some commands that hardco
   (interactive nil org-mode)
   (org-node-seq--goto-previous "d"))
 ```
+
+Note that you can often use the built-in `org-node-seq-dispatch` to do the same thing.  For the [example sequence from this wiki](https://github.com/meedstrom/org-node/wiki/Configuring-node-sequences) that is keyed on "d", you can often use the dispatch:
+
+- goto today by typing `d j RET`
+- goto tomorrow by typing `d j + RET`
+- goto yesterday by typing `d j - RET`
+- browse forwards from here by spamming `n` as in "d n n n n ..."
+- browse backwards from here by spamming `p` as in "d p p p ..."
