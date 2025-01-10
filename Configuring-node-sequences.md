@@ -13,18 +13,19 @@ Three high-level wrappers are shipped for now, examples follow below.
 ```elisp
 (setq org-node-seq-defs
       (list
-       ;; The series of all nodes that have tag :pub:, sorted by the
-       ;; datestamp that I've put in their :CREATED: property.
-       (org-node-seq-def-on-tags-sort-by-property
-        "w" "My public notes (visible on the web)" "pub" "CREATED")
-
-       ;; All notes in creation order.  Once again via :CREATED: property.
+       ;; All notes in creation order, 
+       ;; according to the timestamps in their :CREATED: property.
        (org-node-seq-def-on-any-sort-by-property
         "a" "All notes by property :CREATED:" "CREATED")
 
-       ;; My dailies/journal/diary, what you want to call it.  Currently I
-       ;; still have them like org-roam-dailies expects: confined to a
+       ;; Same as above, but only the nodes that have tag :pub:.
+       (org-node-seq-def-on-tags-sort-by-property
+        "w" "My publishable notes" "pub" "CREATED")
+
+       ;; My day-notes, a.k.a. journal/diary.  Currently I still
+       ;; structure them like org-roam-dailies expects: confined to a
        ;; subdirectory, with filenames such as "2024-11-18.org".
+       ;; This is actually a sequence of files, not sequence of ID-nodes.
        (org-node-seq-def-on-filepath-sort-by-basename
         "d" "Dailies" "~/org/daily/" nil t)))
 ```
@@ -80,7 +81,7 @@ Three high-level wrappers are shipped for now, examples follow below.
 
 Even though my dailies are named "2024-09-26.org" I like the `#+title:` to say something custom like "2024-Sep-26".
 
-To do that, amend the "d" series above, and amend the `:creator` lambda into this.
+To do that, amend the "d" series above, changing the `:creator` lambda into this.
 
 ```elisp
 :creator (lambda (sortstr key)
