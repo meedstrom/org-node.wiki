@@ -20,7 +20,7 @@ If you are coming from another daily-journal system such as org-roam-dailies, yo
 
 Note that these commands hardcode the sequence keyed on "d" -- [example sequence from this wiki](https://github.com/meedstrom/org-node/wiki/Configuring-node-sequences).  If you gave it a different key, edit the above accordingly.
 
-You can ignore all the above and just use `org-node-seq-dispatch` to do the same thing:
+Alternatively, you can ignore all the above and just use `org-node-seq-dispatch` to do the same thing:
 
 - goto today by typing `d j RET`
 - goto tomorrow by typing `d j + RET`
