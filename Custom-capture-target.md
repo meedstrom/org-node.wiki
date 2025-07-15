@@ -8,7 +8,7 @@ It illustrates some [limitations](https://github.com/meedstrom/org-node/issues/1
 Does not insert any text when creating a new file-level node to capture
 into, instead leaving it up to the capture template itself, which MUST
 include the substring %\(org-capture-get :title\), cognate to Org-roam's
-%{title} construct.
+${title} construct.
 
 It must also assign an ID either via the direct substring
 %\(org-capture-get :id\), or programattically adding it at
