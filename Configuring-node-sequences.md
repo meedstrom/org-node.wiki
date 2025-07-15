@@ -38,7 +38,7 @@ Three high-level wrappers are shipped for now, examples follow.
    '("d" :name "Daily-files"
      :version 2
      :classifier (lambda (node)
-                   (let ((path (org-node-get-file-path node)))
+                   (let ((path (org-mem-file node)))
                      (when (string-search "/YOUR/DAILIES/" path)
                        (let ((ymd (org-node-seq-filename->ymd path)))
                          (when ymd
@@ -49,21 +49,21 @@ Three high-level wrappers are shipped for now, examples follow.
                  (let ((org-node-seq-that-marks-calendar key))
                    (org-read-date)))
      :try-goto (lambda (item)
-                 (org-node-seq-try-visit-file (cdr item)))
+                 (org-node-seq-try-goto-file (cdr item)))
      :creator (lambda (sortstr key)
-                (let ((org-node-datestamp-format "")
-                      (org-node-ask-directory "/YOUR/DAILIES/"))
+                (let ((org-node-file-timestamp-format "")
+                      (org-node-file-directory-ask "/YOUR/DAILIES/"))
                   (org-node-create sortstr (org-id-new) key))))
 
-   ;; Obviously, this series works best if you have `org-node-put-created' on
-   ;; `org-node-creation-hook'.
+   ;; Obviously, this series works best if you have 
+   ;; `org-node-ensure-crtime-property' on `org-node-creation-hook'.
    '("a" :name "All ID-nodes by property :CREATED:"
      :version 2
      :capture "n"
      :classifier (lambda (node)
-                   (let ((time (cdr (assoc "CREATED" (org-node-get-properties node)))))
+                   (let ((time (cdr (assoc "CREATED" (org-mem-properties node)))))
                      (when (and time (not (string-blank-p time)))
-                       (cons time (org-node-get-id node)))))
+                       (cons time (org-mem-id node)))))
      :whereami (lambda ()
                  (let ((time (org-entry-get nil "CREATED" t)))
                    (and time (not (string-blank-p time)) time)))
@@ -85,9 +85,9 @@ To do that, amend the "d" series above, changing the `:creator` lambda into this
 
 ```elisp
 :creator (lambda (sortstr key)
-           (let ((org-node-datestamp-format "")
-                 (org-node-slug-fn (lambda (&rest _) sortstr))
-                 (org-node-ask-directory "/YOUR/DAILIES/"))
+           (let ((org-node-file-timestamp-format "")
+                 (org-node-file-slug-fn (lambda (&rest _) sortstr))
+                 (org-node-file-directory-ask "/YOUR/DAILIES/"))
              (org-node-create (format-time-string
                                "%Y-%b-%d" ;; your custom format
                                (org-time-string-to-time sortstr))
@@ -97,6 +97,7 @@ To do that, amend the "d" series above, changing the `:creator` lambda into this
 
 ### Roam dailies (i.e. reuse some Roam internals)
 #### Quick start for simple cases
+NOTE since v3 (March 2025): Quite possibly broken!
 
 If you always had just one daily capture template, then this definition should work as a drop-in.
 
