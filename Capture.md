@@ -1,3 +1,12 @@
+# Tricks
+
+To reuse the title or ID in the template text, the following constructs are available:
+
+- `%(org-capture-get :title)`, cognate to Org-roam `${title}`
+- `%(org-capture-get :id)`, cognate to Org-roam `${id}`
+
+# Custom capture target
+
 If you wish to tinker with the `org-node-capture-target` function, it may help to see a dumber variant of the definition, shown below.
 
 It illustrates some [limitations](https://github.com/meedstrom/org-node/issues/129#issuecomment-3070815123) from the fact that Org-node stays with the vanilla Org-capture system, instead of wrapping around it as Org-roam does.
