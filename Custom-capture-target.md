@@ -11,13 +11,13 @@ include the substring %\(org-capture-get :title\), cognate to Org-roam's
 ${title} construct.
 
 It must also assign an ID either via the direct substring
-%\(org-capture-get :id\), or programattically adding it at
+%\(org-capture-get :id\), or programmatically adding it at
 :prepare-finalize or :before-finalize based on the value of
 evaluating \(org-capture-get :id 'local\).
 
 Note that unlike Org-roam, vanilla Org-capture has no equivalent to
 :if-new, so this probably cannot behave as you want when capturing
-into a pre-exisiting node."
+into a pre-existing node."
   (org-node-cache-ensure)
   (apply #'org-capture-put (org-node--infer-title-etc))
   (if-let* ((node (org-capture-get :existing-node)))
