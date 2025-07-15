@@ -10,14 +10,14 @@ into, instead leaving it up to the capture template itself, which MUST
 include the substring %\(org-capture-get :title\), cognate to Org-roam's
 %{title} construct.
 
-It must also assign an ID either directly via the substring
-%\(org-capture-get :id\), or programmatically adding it based on the
-value of `org-node-proposed-id' that is current at the time of
-:prepare-finalize or :before-finalize.
+It must also assign an ID either via the direct substring
+%\(org-capture-get :id\), or programattically adding it at
+:prepare-finalize or :before-finalize based on the value of
+evaluating \(org-capture-get :id 'local\).
 
 Note that unlike Org-roam, vanilla Org-capture has no equivalent to
-an :if-new parameter, so this probably cannot behave as you want
-when capturing into a pre-exisiting node."
+:if-new, so this probably cannot behave as you want when capturing
+into a pre-exisiting node."
   (org-node-cache-ensure)
   (apply #'org-capture-put (org-node--infer-title-etc))
   (if-let* ((node (org-capture-get :existing-node)))
@@ -49,6 +49,6 @@ when capturing into a pre-exisiting node."
 * %(org-capture-get :title) %?
 ** A subheading which should not get an ID"
          :before-finalize (lambda ()
-                            (org-entry-put nil "ID" org-node-proposed-id)
+                            (org-entry-put nil "ID" (org-capture-get :id 'local))
                             (run-hooks 'org-node-creation-hook)))))
 ```
