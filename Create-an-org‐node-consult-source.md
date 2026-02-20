@@ -1,4 +1,4 @@
-To replicate "org-node-find" functionality inside your "consult-buffer" command you can define a custom source like so.
+To replicate "org-node-find" functionality inside your "consult-buffer" command you can define a custom source like so. On the first call of "consult-buffer" there will be a brief delay as the org-mem cache is generated (depending on the size of your files). Afterwards it is smooth sailing.
 ```
   (defvar user/consult-source-org-node
     (list :name     "Org Node"
